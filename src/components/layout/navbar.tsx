@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "All Tools", href: "/tools" },
-  { label: "Docuory Editor", href: "/studio" },
+  { label: "Blog", href: "/blog" },
   { label: "Convert Studio", href: "/convert-studio" },
   { label: "Security Studio", href: "/security-studio" },
   { label: "About", href: "/about" },
@@ -27,7 +27,7 @@ const NAV_LINKS = [
 const MOBILE_TABS = [
   { label: "Tools", href: "/tools", icon: Wrench },
   { label: "Editor", href: "/studio", icon: PenTool },
-  { label: "Security", href: "/security-studio", icon: ShieldCheck },
+  { label: "Blog", href: "/blog", icon: ShieldCheck },
   { label: "Convert", href: "/convert-studio", icon: RefreshCw },
 ];
 
