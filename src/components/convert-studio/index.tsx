@@ -8,9 +8,10 @@ import { ConvertCanvas } from "./canvas";
 export function ConvertStudio() {
   return (
     <ConvertProvider>
-      <div className="flex h-screen flex-col overflow-hidden bg-background">
+      {/* 🔥 h-screen ko h-[100dvh] se replace kiya */}
+      <div className="flex h-[100dvh] flex-col overflow-hidden bg-background">
         <ConvertHeader />
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 overflow-hidden relative">
           <ConvertSidebar />
           <ConvertCanvas />
         </div>

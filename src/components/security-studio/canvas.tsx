@@ -282,7 +282,7 @@ export function SecurityCanvas() {
                 onClick={runConvert}
                 disabled={status === "converting"}
                 size="lg"
-                className="w-full gap-2 shadow-md hover:shadow-lg"
+                className="w-full gap-2 shadow-md hover:shadow-lg md:mb-0 mb:10"
               >
                 {status === "converting" ? (
                   <><Loader2 className="h-5 w-5 animate-spin" /> Processing…</>

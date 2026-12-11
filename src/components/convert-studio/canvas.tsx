@@ -232,7 +232,7 @@ export function ConvertCanvas() {
                   onClick={runConvert}
                   disabled={status === "converting"}
                   size="lg"
-                  className="w-full gap-2 shadow-md hover:shadow-lg mb-5"
+                  className="w-full gap-2 shadow-md hover:shadow-lg md:mb-5 mb:15"
                 >
                   {status === "converting" ? (
                     <>
@@ -471,7 +471,7 @@ function FileCard({ onRemove }: { onRemove: () => void }) {
           className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
           aria-label="Remove file"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4"/>
         </Button>
       </CardContent>
     </Card>

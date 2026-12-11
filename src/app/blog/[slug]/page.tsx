@@ -84,10 +84,22 @@ export default async function SingleBlogPage({ params }: { params: Promise<{ slu
     const text = match[1].replace(/<[^>]+>/g, '');
     headings.push({ text, id: text.toLowerCase().replace(/[^a-z0-9]+/g, '-') });
   }
-  const contentWithIds = post.content.replace(/<h2[^>]*>(.*?)<\/h2>/g, (match: string, p1: string) => {
-    const id = p1.replace(/<[^>]+>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+  // 🔥 Table wrap + Heading IDs
+  const contentWithIds = (post.content ?? "")
+  .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, (_match: string, p1: string) => {
+    const id = p1
+      .replace(/<[^>]+>/g, "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
     return `<h2 id="${id}" class="scroll-mt-32">${p1}</h2>`;
-  });
+  })
+  .replace(
+    /<table[\s\S]*?<\/table>/gi,
+    (match: string) => `<div class="table-scroll-wrapper">${match}</div>`
+  );
 
   const shortAnswer = post.custom_fields?.short_answer;
   const faqs = post.custom_fields?.faqs || [];
@@ -137,6 +149,86 @@ export default async function SingleBlogPage({ params }: { params: Promise<{ slu
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
+      {/* 🔥 Professional Responsive Table Styles */}
+      <style>{`
+        .table-scroll-wrapper {
+          position: relative;
+          margin: 2rem 0;
+          width: 100%;
+          overflow-x: auto;
+          overflow-y: hidden;
+          -webkit-overflow-scrolling: touch;
+          border-radius: 0.75rem;
+          border: 1px solid #e5e7eb;
+          background: #ffffff;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+          scrollbar-width: thin;
+          scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar {
+          height: 8px;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-track {
+          background: #f1f5f9;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 4px;
+        }
+        .table-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+          background: #94a3b8;
+        }
+        .table-scroll-wrapper table {
+          width: 100%;
+          min-width: 640px;
+          border-collapse: collapse;
+          font-size: 0.875rem;
+          line-height: 1.5;
+        }
+        .table-scroll-wrapper thead {
+          background-color: #F4EFE6;
+        }
+        .table-scroll-wrapper th {
+          padding: 0.875rem 1.25rem;
+          text-align: left;
+          font-weight: 700;
+          font-size: 0.8125rem;
+          text-transform: uppercase;
+          letter-spacing: 0.03em;
+          color: #1f2937;
+          border-bottom: 2px solid #d6d3d1;
+          white-space: nowrap;
+        }
+        .table-scroll-wrapper td {
+          padding: 0.875rem 1.25rem;
+          color: #374151;
+          border-bottom: 1px solid #f1f5f9;
+          vertical-align: top;
+        }
+        .table-scroll-wrapper tbody tr {
+          transition: background-color 0.15s ease;
+        }
+        .table-scroll-wrapper tbody tr:nth-child(even) {
+          background-color: #fafaf9;
+        }
+        .table-scroll-wrapper tbody tr:hover {
+          background-color: #f0f7f3;
+        }
+        .table-scroll-wrapper tbody tr:last-child td {
+          border-bottom: none;
+        }
+        @media (max-width: 640px) {
+          .table-scroll-wrapper table {
+            min-width: 520px;
+            font-size: 0.8125rem;
+          }
+          .table-scroll-wrapper th,
+          .table-scroll-wrapper td {
+            padding: 0.75rem 1rem;
+          }
+        }
+      `}</style>
+
       <Navbar />
       
       <main className="flex-1 pt-32 pb-24">
@@ -181,7 +273,7 @@ export default async function SingleBlogPage({ params }: { params: Promise<{ slu
           <div className="container-page max-w-5xl mx-auto grid lg:grid-cols-[1fr_240px] gap-12 items-start">
             
             {/* Left Column: Content */}
-            <div className="max-w-3xl mx-auto lg:mx-0 w-full">
+            <div className="max-w-3xl mx-auto lg:mx-0 w-full min-w-0">
               
               {/* Short Answer Box */}
               {shortAnswer && (
@@ -191,19 +283,14 @@ export default async function SingleBlogPage({ params }: { params: Promise<{ slu
                 </div>
               )}
 
-              {/* Content */}
+              {/* Content — tables are now wrapped individually in .table-scroll-wrapper */}
               <div className="prose prose-base md:prose-lg max-w-none 
                               prose-headings:font-bold prose-headings:text-gray-900 
                               prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4
                               prose-p:text-gray-700 prose-p:leading-relaxed prose-p:mb-6
                               prose-a:text-[#2E5C4E] hover:prose-a:text-[#1F3F35]
-                              prose-table:w-full prose-table:text-sm prose-table:border-collapse prose-table:my-8 prose-table:overflow-hidden prose-table:rounded-lg prose-table:shadow-sm
-                              prose-th:bg-[#F4EFE6] prose-th:p-4 prose-th:text-left prose-th:font-bold prose-th:border prose-th:border-gray-200
-                              prose-td:p-4 prose-td:border prose-td:border-gray-200
                               prose-img:rounded-xl prose-img:shadow-md prose-img:my-10">
-                <div className="overflow-x-auto">
-                  <div dangerouslySetInnerHTML={{ __html: contentWithIds }} />
-                </div>
+                <div dangerouslySetInnerHTML={{ __html: contentWithIds }} />
               </div>
 
               {/* FAQs */}

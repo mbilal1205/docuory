@@ -47,21 +47,36 @@ export async function generateMetadata({
   if (!tool) return { title: "Tool not found" };
 
   const url = `${SITE}/tools/${tool.slug}`;
-  // 🔥 CTO Tip: Title Formula: Primary Keyword + Benefit | Brand
-  const title = `${tool.title} Online Free — ${tool.description.split('.')[0]} | Docuory`;
-  const description = `${tool.description} 100% free, no signup, no server uploads — works entirely in your browser.`;
+  // 🔥 Mobile-friendly title (under ~60 chars = full display on phones)
+  const title = `${tool.title} Online — Free & No Signup | Docuory`;
+  // 🔥 Description capped to 160 chars (SERP safe)
+  const description =
+    `${tool.description} 100% free, no signup, no uploads — works entirely in your browser.`.slice(0, 160);
 
   return {
     title,
     description,
     alternates: { canonical: url },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       title,
       description,
       url,
       siteName: "Docuory",
       type: "website",
-      images: [{ url: `${SITE}/og-image.jpg`, width: 1200, height: 630, alt: tool.title }], // Ensure og-image.jpg exists
+      images: [
+        { url: `${SITE}/og-image.jpg`, width: 1200, height: 630, alt: tool.title },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -70,6 +85,36 @@ export async function generateMetadata({
       images: [`${SITE}/og-image.jpg`],
     },
   };
+}
+
+/* 🔥 Responsive "Coming Soon" fallback (replaces plain-text div) */
+function ComingSoon({ toolTitle }: { toolTitle: string }) {
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24">
+      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-amber-50 ring-8 ring-amber-100/50 sm:h-20 sm:w-20">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-8 w-8 text-amber-600 sm:h-10 sm:w-10"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      </div>
+      <h2 className="mb-2 text-xl font-bold text-gray-900 sm:text-2xl md:text-3xl">
+        {toolTitle} is Coming Soon
+      </h2>
+      <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+        We&apos;re building this tool with the same care as the rest. Check back soon — or try our other free PDF tools in the meantime.
+      </p>
+    </div>
+  );
 }
 
 export default async function ToolPage({
@@ -92,14 +137,12 @@ export default async function ToolPage({
   ) : tool.converterId ? (
     <ConvertRunner toolId={tool.converterId} />
   ) : (
-    <div className="py-20 text-center text-muted-foreground">
-      This tool is currently being developed.
-    </div>
+    <ComingSoon toolTitle={tool.title} />
   );
 
   const url = `${SITE}/tools/${tool.slug}`;
 
-  /* JSON-LD: SoftwareApplication (Removed Fake Ratings) */
+  /* JSON-LD: SoftwareApplication */
   const softwareLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -109,8 +152,13 @@ export default async function ToolPage({
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    // 🔥 Fake aggregateRating removed to avoid Google Penalty
+    publisher: {
+      "@type": "Organization",
+      name: "Docuory",
+      url: SITE,
+    },
   };
 
   /* JSON-LD: FAQPage */
@@ -135,6 +183,20 @@ export default async function ToolPage({
     ],
   };
 
+  /* JSON-LD: WebPage */
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: tool.title,
+    url,
+    description: tool.description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Docuory",
+      url: SITE,
+    },
+  };
+
   return (
     <>
       <script
@@ -148,6 +210,10 @@ export default async function ToolPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }}
       />
       <ToolLayout tool={tool}>{workspace}</ToolLayout>
     </>
