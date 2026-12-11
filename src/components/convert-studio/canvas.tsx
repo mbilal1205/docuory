@@ -232,7 +232,7 @@ export function ConvertCanvas() {
                   onClick={runConvert}
                   disabled={status === "converting"}
                   size="lg"
-                  className="w-full gap-2 shadow-md hover:shadow-lg md:mb-5 mb:15"
+                  className="w-full gap-2 shadow-md hover:shadow-lg md:mb-5 relative md:bottom-0   bottom-15"
                 >
                   {status === "converting" ? (
                     <>
