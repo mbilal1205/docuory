@@ -1,25 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  ShieldCheck, Zap, Globe, Lock, Code2, Sparkles, 
-  ArrowRight, CheckCircle2, ServerOff, Cpu, Database, 
-  Layers, Terminal, MapPin, Briefcase, Settings, Smartphone,
-  Users, Shield, Workflow, LayoutDashboard
-} from "lucide-react";
+import { ShieldCheck, Zap, Globe, Lock, Code2, Sparkles, ArrowRight, CheckCircle2, ServerOff, Cpu, Database, Layers, Terminal, MapPin, Briefcase, Settings, Smartphone, Users, Shield, Workflow, LayoutDashboard } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Reveal } from "@/components/common/reveal";
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://docuory.com";
+
 export const metadata: Metadata = {
   title: "About Docuory — Built by CodEarn Tech",
-  description: "Docuory is built by CodEarn Tech, a custom software and AI automation company serving clients across the UAE, Saudi Arabia, Bahrain, and worldwide. 100% privacy-first document processing.",
+  description: "Docuory is built by CodEarn Tech, a custom software and AI automation company serving clients across the UAE, Saudi Arabia, Bahrain, and worldwide.",
+  alternates: { canonical: `${SITE}/about` },
+  openGraph: {
+    title: "About Docuory — Built by CodEarn Tech",
+    description: "Learn about the engineering philosophy behind Docuory.",
+    url: `${SITE}/about`,
+    siteName: "Docuory",
+    type: "website",
+  },
 };
 
 export default function AboutPage() {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Docuory",
+    description: "Docuory is a flagship product by CodEarn Tech.",
+    publisher: {
+      "@type": "Organization",
+      name: "CodEarn Tech",
+      url: "https://codearntech.com",
+    },
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       <Navbar />
-
       <main className="flex-1 pt-24 pb-16">
         
         {/* 1. HERO SECTION */}
@@ -264,7 +281,6 @@ export default function AboutPage() {
         </section>
 
       </main>
-
       <Footer />
     </div>
   );

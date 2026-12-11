@@ -4,18 +4,39 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, Clock, Calendar, Heart, Filter, ChevronDown, BookOpen } from "lucide-react";
 import { Reveal } from "@/components/common/reveal";
+import type { Metadata } from "next";
 
-export const metadata = { title: "Blog — Docuory", description: "Tips and insights on document management." };
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://docuory.com";
+
+export const metadata: Metadata = {
+  title: "Docuory Insights — PDF Guides, Tips & Workflows",
+  description: "Expert guides on PDF management, document security, conversion tips, and productivity workflows.",
+  alternates: { canonical: `${SITE}/blog` },
+  openGraph: {
+    title: "Docuory Insights — PDF Guides & Workflows",
+    description: "Master your documents with expert tutorials and tips.",
+    url: `${SITE}/blog`,
+    siteName: "Docuory",
+    type: "website",
+  },
+};
 
 export default async function BlogPage() {
   const posts = await sql`
-    SELECT p.id, p.title, p.slug, p.excerpt, p.cover_image, p.created_at, p.likes, 
-           c.name as category_name 
+    SELECT p.id, p.title, p.slug, p.excerpt, p.cover_image, p.created_at, p.likes, c.name as category_name 
     FROM posts p 
     LEFT JOIN categories c ON p.category_id = c.id 
     WHERE p.status = 'published' 
     ORDER BY p.created_at DESC
   `;
+
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Docuory Insights Blog",
+    url: `${SITE}/blog`,
+    description: "Expert guides on PDF management and document productivity.",
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">

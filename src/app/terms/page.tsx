@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/layout/legal-layout";
-
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://docuory.com";
 export const metadata: Metadata = {
   title: "Terms of Service — Docuory",
   description: "Read the Terms of Service for using Docuory. A product by CodEarn Tech.",
+  alternates: { canonical: `${SITE}/privacy` },
 };
 
 const SECTIONS = [

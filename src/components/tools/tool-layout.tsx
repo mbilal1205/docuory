@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { Tool } from "@/lib/tools-config";
+import { Tool, TOOLS } from "@/lib/tools-config"; // 🔥 TOOLS import kiya
 import { AdSlot } from "@/components/ads/ad-slot";
 import {
   Accordion,
@@ -22,6 +22,11 @@ export function ToolLayout({
   const midSlot = process.env.NEXT_PUBLIC_AD_SLOT_INARTICLE;
   const bottomSlot = process.env.NEXT_PUBLIC_AD_SLOT_HORIZONTAL;
 
+  // 🔥 FETCH REAL RELATED TOOLS DATA
+  const relatedToolsData = tool.related
+    .map((slug) => TOOLS.find((t) => t.slug === slug))
+    .filter((t): t is Tool => t !== undefined);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
       <Navbar />
@@ -30,23 +35,27 @@ export function ToolLayout({
         {/* HERO */}
         <section className="border-b border-gray-200 bg-white pt-24 pb-12">
           <div className="container-page">
-            <nav className="mb-6 flex items-center gap-2 text-sm font-medium text-gray-500">
-              <Link href="/" className="transition-colors hover:text-primary">
-                Home
-              </Link>
-              <ChevronRight className="h-4 w-4" />
-              <Link href="/tools" className="transition-colors hover:text-primary">
-                Tools
-              </Link>
-              <ChevronRight className="h-4 w-4" />
-              <span className="text-gray-900">{tool.title}</span>
+            
+            {/* 🔥 Semantic Breadcrumbs */}
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex items-center gap-2 text-sm font-medium text-gray-500">
+                <li>
+                  <Link href="/" className="transition-colors hover:text-primary">Home</Link>
+                </li>
+                <li><ChevronRight className="h-4 w-4" aria-hidden="true" /></li>
+                <li>
+                  <Link href="/tools" className="transition-colors hover:text-primary">Tools</Link>
+                </li>
+                <li><ChevronRight className="h-4 w-4" aria-hidden="true" /></li>
+                <li aria-current="page" className="text-gray-900">{tool.title}</li>
+              </ol>
             </nav>
 
             <div className="flex flex-col items-center text-center">
               <div
                 className={`mb-4 flex h-16 w-16 items-center justify-center rounded-2xl shadow-sm ${tool.color}`}
               >
-                <Icon className="h-8 w-8" />
+                <Icon className="h-8 w-8" aria-hidden="true" />
               </div>
               <h1 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
                 {tool.title}
@@ -91,7 +100,7 @@ export function ToolLayout({
           </div>
         </section>
 
-        {/* MID-ARTICLE AD — after user has read How-it-works */}
+        {/* MID-ARTICLE AD */}
         <section className="bg-[#F8FAFC]">
           <div className="container-page max-w-4xl py-5">
             <AdSlot
@@ -115,7 +124,7 @@ export function ToolLayout({
                 <ul className="space-y-4">
                   {tool.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-6 w-6 shrink-0 text-green-500" />
+                      <CheckCircle2 className="h-6 w-6 shrink-0 text-green-500" aria-hidden="true" />
                       <span className="font-medium text-gray-700">{feature}</span>
                     </li>
                   ))}
@@ -123,7 +132,7 @@ export function ToolLayout({
               </div>
               <div className="flex w-full justify-center md:w-1/3">
                 <div className="flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-teal-400/20">
-                  <ShieldCheck className="h-20 w-20 text-primary" />
+                  <ShieldCheck className="h-20 w-20 text-primary" aria-hidden="true" />
                 </div>
               </div>
             </div>
@@ -155,7 +164,7 @@ export function ToolLayout({
           </div>
         </section>
 
-        {/* BOTTOM AD — before related */}
+        {/* BOTTOM AD */}
         <section className="bg-white">
           <div className="container-page max-w-3xl py-5">
             <AdSlot
@@ -167,21 +176,32 @@ export function ToolLayout({
           </div>
         </section>
 
-        {/* RELATED TOOLS */}
-        {tool.related && tool.related.length > 0 && (
+        {/* 🔥 RELATED TOOLS (UPDATED WITH REAL DATA) */}
+        {relatedToolsData.length > 0 && (
           <section className="border-t border-gray-200 bg-[#F8FAFC] py-16">
-            <div className="container-page text-center">
-              <h2 className="mb-8 text-2xl font-bold text-gray-900">Explore Related Tools</h2>
-              <div className="flex flex-wrap justify-center gap-4">
-                {tool.related.map((slug) => (
-                  <Link
-                    key={slug}
-                    href={`/tools/${slug}`}
-                    className="rounded-full border border-gray-200 bg-white px-6 py-3 font-medium text-gray-700 shadow-sm transition-all hover:border-primary hover:text-primary"
-                  >
-                    {slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")}
-                  </Link>
-                ))}
+            <div className="container-page">
+              <h2 className="mb-8 text-center text-2xl font-bold text-gray-900">Explore Related Tools</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl mx-auto">
+                {relatedToolsData.map((relTool) => {
+                  const RelIcon = relTool.icon;
+                  return (
+                    <Link
+                      key={relTool.slug}
+                      href={`/tools/${relTool.slug}`}
+                      className="group flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:border-primary/50 hover:shadow-md hover:-translate-y-0.5"
+                    >
+                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${relTool.color}`}>
+                        <RelIcon className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-semibold text-gray-900 group-hover:text-primary transition-colors truncate">
+                          {relTool.title}
+                        </h3>
+                        <p className="text-xs text-gray-500 truncate">{relTool.description}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </section>

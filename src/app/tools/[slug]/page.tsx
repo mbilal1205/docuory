@@ -47,8 +47,9 @@ export async function generateMetadata({
   if (!tool) return { title: "Tool not found" };
 
   const url = `${SITE}/tools/${tool.slug}`;
-  const title = `${tool.title} — Free Online Tool | Docuory`;
-  const description = `${tool.description} 100% free, no signup, no uploads — works entirely in your browser.`;
+  // 🔥 CTO Tip: Title Formula: Primary Keyword + Benefit | Brand
+  const title = `${tool.title} Online Free — ${tool.description.split('.')[0]} | Docuory`;
+  const description = `${tool.description} 100% free, no signup, no server uploads — works entirely in your browser.`;
 
   return {
     title,
@@ -60,11 +61,13 @@ export async function generateMetadata({
       url,
       siteName: "Docuory",
       type: "website",
+      images: [{ url: `${SITE}/og-image.jpg`, width: 1200, height: 630, alt: tool.title }], // Ensure og-image.jpg exists
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [`${SITE}/og-image.jpg`],
     },
   };
 }
@@ -96,7 +99,7 @@ export default async function ToolPage({
 
   const url = `${SITE}/tools/${tool.slug}`;
 
-  /* JSON-LD: SoftwareApplication */
+  /* JSON-LD: SoftwareApplication (Removed Fake Ratings) */
   const softwareLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -104,13 +107,10 @@ export default async function ToolPage({
     description: tool.description,
     url,
     applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Web",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: "1250",
-    },
+    // 🔥 Fake aggregateRating removed to avoid Google Penalty
   };
 
   /* JSON-LD: FAQPage */
