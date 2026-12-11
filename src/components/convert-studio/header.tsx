@@ -27,7 +27,7 @@ export function ConvertHeader() {
             <TooltipTrigger
               render={
                 <Link
-                  href="/"
+                  href="/studios"
                   aria-label="Back to home"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),

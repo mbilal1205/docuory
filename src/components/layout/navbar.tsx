@@ -18,8 +18,6 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { label: "All Tools", href: "/tools" },
   { label: "Blog", href: "/blog" },
-  { label: "Convert Studio", href: "/convert-studio" },
-  { label: "Security Studio", href: "/security-studio" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -27,8 +25,8 @@ const NAV_LINKS = [
 const MOBILE_TABS = [
   { label: "Tools", href: "/tools", icon: Wrench },
   { label: "Editor", href: "/studio", icon: PenTool },
+  { label: "Studios", href: "/studios", icon: RefreshCw },
   { label: "Blog", href: "/blog", icon: ShieldCheck },
-  { label: "Convert", href: "/convert-studio", icon: RefreshCw },
 ];
 
 
@@ -110,10 +108,10 @@ export function Navbar() {
             })}
 
             <Link
-              href="/studio"
+              href="/studios"
               className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 hover:shadow-sm active:scale-[0.98]"
             >
-              Open Studio
+              Open Studios
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </nav>

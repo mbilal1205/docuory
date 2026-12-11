@@ -8,7 +8,7 @@ import {
 import type { RedactionMap, RedactionRect } from "./types";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import type { RenderTask } from "pdfjs-dist";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
 
@@ -27,58 +27,114 @@ export function RedactionPicker({ file, initialAreas, onSave, onClose }: Props) 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // 🔥 REFS (Sab component ke andar aagaye hain)
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const renderTaskRef = useRef<RenderTask | null>(null);
+
   const [drawing, setDrawing] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [currentRect, setCurrentRect] = useState<RedactionRect | null>(null);
 
   // Load PDF once
   useEffect(() => {
     let cancelled = false;
+    let loadingTask: pdfjsLib.PDFDocumentLoadingTask | null = null;
+
     (async () => {
       try {
         const buf = await file.arrayBuffer();
-        const doc = await pdfjsLib.getDocument({ data: buf }).promise;
-        if (cancelled) return;
+        loadingTask = pdfjsLib.getDocument({ data: buf });
+        const doc = await loadingTask.promise;
+        
+        if (cancelled) {
+          loadingTask.destroy().catch(() => {});
+          return;
+        }
         setPdf(doc);
         setTotalPages(doc.numPages);
         setLoading(false);
       } catch (e) {
-        console.error(e);
-        setError("Failed to load PDF.");
-        setLoading(false);
+        if (!cancelled) {
+          console.error(e);
+          setError("Failed to load PDF.");
+          setLoading(false);
+        }
       }
     })();
-    return () => { cancelled = true; };
+
+    return () => { 
+      cancelled = true; 
+      if (loadingTask) loadingTask.destroy().catch(() => {});
+    };
   }, [file]);
 
   // Render current page
   useEffect(() => {
-    if (!pdf || !overlayRef.current || !containerRef.current) return;
+    if (!pdf || !canvasRef.current || !containerRef.current) return;
     let cancelled = false;
-    (async () => {
-      const page = await pdf.getPage(pageNum);
-      const contRect = containerRef.current!.getBoundingClientRect();
-      const baseVp = page.getViewport({ scale: 1 });
-      const scale = Math.min(
-        (contRect.width - 32) / baseVp.width,
-        (contRect.height - 32) / baseVp.height,
-        3
-      );
-      const vp = page.getViewport({ scale });
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.floor(vp.width);
-      canvas.height = Math.floor(vp.height);
-      const ctx = canvas.getContext("2d");
-      if (!ctx || cancelled) return;
-      await page.render({ canvasContext: ctx, viewport: vp } as any).promise;
-      if (cancelled) return;
-      overlayRef.current!.innerHTML = "";
-      overlayRef.current!.appendChild(canvas);
-      canvas.style.display = "block";
-      canvas.style.maxWidth = "100%";
-    })();
-    return () => { cancelled = true; };
+
+    const render = async () => {
+      // Cancel in-flight render
+      if (renderTaskRef.current) {
+        try { renderTaskRef.current.cancel(); } catch { /* ignore */ }
+        renderTaskRef.current = null;
+      }
+
+      try {
+        const page = await pdf.getPage(pageNum);
+        if (cancelled) return;
+
+        const contRect = containerRef.current!.getBoundingClientRect();
+        const baseVp = page.getViewport({ scale: 1 });
+        const scale = Math.min(
+          (contRect.width - 32) / baseVp.width,
+          (contRect.height - 32) / baseVp.height,
+          3
+        );
+        const vp = page.getViewport({ scale });
+
+        const canvas = canvasRef.current!;
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const renderTask = page.render({
+          canvasContext: ctx,
+          viewport: vp,
+        } as Parameters<typeof page.render>[0]);
+        renderTaskRef.current = renderTask;
+
+        try {
+          await renderTask.promise;
+        } catch (err: unknown) {
+          const name = (err as { name?: string })?.name;
+          if (name !== "RenderingCancelledException") {
+            console.error("PDF render error:", err);
+          }
+        } finally {
+          if (renderTaskRef.current === renderTask) {
+            renderTaskRef.current = null;
+          }
+        }
+      } catch (err: unknown) {
+        const name = (err as { name?: string })?.name;
+        if (!cancelled && name !== "RenderingCancelledException") {
+          console.error("PDF page error:", err);
+        }
+      }
+    };
+
+    render();
+
+    return () => {
+      cancelled = true;
+      if (renderTaskRef.current) {
+        try { renderTaskRef.current.cancel(); } catch { /* ignore */ }
+        renderTaskRef.current = null;
+      }
+    };
   }, [pdf, pageNum]);
 
   const pageAreas = areas[pageNum] || [];
@@ -97,7 +153,8 @@ export function RedactionPicker({ file, initialAreas, onSave, onClose }: Props) 
     if (e.button !== 0 && e.pointerType === "mouse") return;
     const { x, y } = getPct(e.clientX, e.clientY);
     setDrawing({ x0: x, y0: y, x1: x, y1: y });
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    // 🔥 Fix: currentTarget use kiya taake canvas ya box pe capture na atke
+    e.currentTarget.setPointerCapture(e.pointerId); 
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -113,7 +170,10 @@ export function RedactionPicker({ file, initialAreas, onSave, onClose }: Props) 
     setCurrentRect(rect);
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     if (!currentRect) { setDrawing(null); return; }
     if (currentRect.w > 0.5 && currentRect.h > 0.5) {
       setAreas((prev) => ({
@@ -240,6 +300,9 @@ export function RedactionPicker({ file, initialAreas, onSave, onClose }: Props) 
             onPointerCancel={onPointerUp}
             style={{ touchAction: "none" }}
           >
+            {/* 🔥 CANVAS YAHAN RENDER HO RAHA HAI 🔥 */}
+            <canvas ref={canvasRef} className="block pointer-events-none max-w-full rounded" />
+            
             {/* Existing rectangles */}
             {pageAreas.map((r, i) => (
               <div

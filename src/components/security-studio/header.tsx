@@ -43,7 +43,7 @@ export function SecurityHeader() {
                   size="icon"
                   className="h-9 w-9 shrink-0 sm:h-8 sm:w-8"
                 >
-                  <Link href="/" aria-label="Back to home">
+                  <Link href="/studios" aria-label="Back to home">
                     <ArrowLeft className="h-4 w-4" />
                   </Link>
                 </Button>

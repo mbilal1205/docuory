@@ -47,8 +47,7 @@ export function PopularTools() {
               The tools you need, right now
             </h2>
             <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-              Handpicked by millions of users. Fast, private, and completely free —
-              no uploads, no signup.
+              The modern way to handle PDFs. 100% private, lightning-fast, and free forever — no uploads, no signup.
             </p>
           </div>
         </Reveal>

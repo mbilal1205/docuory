@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   FileImage,
   RotateCw,
+  FileSpreadsheet,
   Droplets,
   Trash2,
   Lock, KeyRound, ShieldOff, FileLock2, FileKey, FileCheck2,
@@ -12,7 +13,6 @@ import {
   PenTool, Stamp, Hash, FileWarning, FileSearch, TextSearch,
   Unlock,
   FileText,
-  FileSpreadsheet,
   Presentation,
   Code,
   Sparkles,
@@ -2076,6 +2076,46 @@ export const TOOLS: Tool[] = [
     ],
     related: ["redact-pdf", "blur-area", "redact-images"],
   },
+
+   
+
+
+    /* ═══════════════════════════════════════════
+     EXTRACT STUDIO — Bank Statement to Excel
+     ═══════════════════════════════════════════ */
+  {
+    slug: "bank-statement-to-excel",
+    title: "Bank Statement to Excel",
+    description: "Extract every transaction from bank statement PDFs into Excel — 15+ banks auto-detected, balances validated, unlimited batch.",
+    category: "Convert",
+    icon: FileSpreadsheet,
+    color: "text-emerald-600 bg-emerald-100",
+    status: "active",
+    converterId: "extract-studio",
+    steps: [
+      { title: "Upload statement", desc: "Drop your bank statement PDF — HBL, Meezan, Chase, HSBC, ICICI, or 10+ more." },
+      { title: "Auto-extract", desc: "Our engine detects the bank, columns, and every transaction. Balance is validated." },
+      { title: "Export", desc: "Review inline, fix any cell, then export to Excel, CSV, or JSON." },
+    ],
+    features: [
+      "15+ banks auto-detected — no manual column setup",
+      "Balance validation (opening + credits − debits = closing)",
+      "Duplicate detection across multiple statements",
+      "Excel, CSV, and JSON exports — properly formatted",
+      "100% in your browser — no uploads, no signup",
+    ],
+    faqs: [
+      { q: "How do I convert a bank statement PDF to Excel?", a: "Upload your PDF to Extract Studio. The engine auto-detects the bank, extracts every transaction, validates the balance, and lets you export to Excel in under 30 seconds." },
+      { q: "Which banks are supported?", a: "HBL, Meezan, UBL, MCB, Allied, Bank Alfalah (Pakistan); Chase, Wells Fargo, BofA (US); Barclays, HSBC (UK); ICICI, HDFC (India); Emirates NBD (UAE); Standard Chartered (global). Unknown banks work via auto-detection." },
+      { q: "Is my statement uploaded anywhere?", a: "No — everything runs in your browser using WebAssembly and Canvas. Your PDF never leaves your device." },
+      { q: "How accurate is the extraction?", a: "For supported banks, 95-99% of rows extract correctly on the first pass. Every row has a confidence score you can review, and cells are editable inline." },
+      { q: "Does it work with scanned PDFs?", a: "Not yet — OCR is coming in a future release. Text-based PDFs (most banks) work perfectly." },
+      { q: "What formats can I export to?", a: "Excel (.xlsx) with 3 sheets, CSV with UTF-8 BOM, and JSON with structured schema. All properly formatted — dates as real dates, amounts as real numbers." },
+    ],
+    related: ["pdf-to-excel", "pdf-to-csv", "pdf-to-searchable"],
+  },
+
+
 ];
 
 export function getToolBySlug(slug: string): Tool | undefined {
