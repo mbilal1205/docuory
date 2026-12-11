@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         
-        {/* 🔥 Google Tag Manager (noscript) - BODY ke bilkul shuru mein */}
+        {/* 🔥 Google Tag Manager (noscript) */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-M7MXLW2R"
@@ -75,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PWARegister />
         <TooltipProvider>{children}</TooltipProvider>
 
-        {/* 🔥 Google Tag Manager (script) - Professional Next.js Way */}
+        {/* 🔥 Google Tag Manager (script) - YE HAI GTM CODE */}
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
