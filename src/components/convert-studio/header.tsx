@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Download, Loader2, RotateCcw } from "lucide-react";
 import { useConvert } from "./context";
@@ -19,8 +20,9 @@ export function ConvertHeader() {
 
   return (
     <TooltipProvider>
-      <header className="z-30 flex h-14 shrink-0 items-center justify-between border-b border-border bg-card/80 px-3 backdrop-blur-sm sm:px-4">
-        <div className="flex items-center gap-3">
+      <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-card/80 px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm sm:gap-3 sm:px-4">
+        {/* ── LEFT: back + brand + tool name ── */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -29,7 +31,7 @@ export function ConvertHeader() {
                   aria-label="Back to home"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "icon" }),
-                    "h-8 w-8"
+                    "h-9 w-9 shrink-0 sm:h-8 sm:w-8"
                   )}
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -39,28 +41,30 @@ export function ConvertHeader() {
             <TooltipContent side="bottom">Back to home</TooltipContent>
           </Tooltip>
 
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary via-primary to-teal-500 shadow-sm">
-              <span className="text-xs font-black text-primary-foreground">C</span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold text-foreground">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            {/* 🔥 YOUR LOGO */}
+            <Image
+              src="/logo.webp"
+              alt="Docuory"
+              width={32}
+              height={32}
+              priority
+              className="h-8 w-8 shrink-0 rounded-lg object-contain"
+            />
+
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate text-sm font-semibold text-foreground">
                 Convert Studio
               </span>
-              {tool ? (
-                <span className="text-[10px] text-muted-foreground">
-                  {tool.name}
-                </span>
-              ) : (
-                <span className="text-[10px] text-muted-foreground">
-                  40+ conversion tools
-                </span>
-              )}
+              <span className="truncate text-[10px] text-muted-foreground">
+                {tool ? tool.name : "40+ conversion tools"}
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* ── RIGHT: status + actions (never shrinks) ── */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {status === "converting" && (
             <Badge
               variant="secondary"

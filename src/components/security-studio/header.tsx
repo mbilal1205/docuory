@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Download, Loader2, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Download, Loader2, RotateCcw } from "lucide-react";
 import { useSecurity } from "./context";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -30,39 +31,51 @@ export function SecurityHeader() {
 
   return (
     <TooltipProvider delay={300}>
-      <header className="z-30 flex h-14 shrink-0 items-center justify-between border-b border-border bg-card/80 px-3 backdrop-blur-sm sm:px-4">
-        <div className="flex items-center gap-3">
+      <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-card/80 px-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-sm sm:gap-3 sm:px-4">
+        {/* ── LEFT: back + brand + tool name ── */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           <Tooltip>
             <TooltipTrigger
               render={
-               <Button asChild variant="ghost" size="icon" className="h-8 w-8">
-  <Link href="/" aria-label="Back to home">
-    <ArrowLeft className="h-4 w-4" />
-  </Link>
-</Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 shrink-0 sm:h-8 sm:w-8"
+                >
+                  <Link href="/" aria-label="Back to home">
+                    <ArrowLeft className="h-4 w-4" />
+                  </Link>
+                </Button>
               }
             />
             <TooltipContent side="bottom">Back to home</TooltipContent>
           </Tooltip>
 
-          <div className="flex items-center gap-2.5">
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 via-red-600 to-rose-700 shadow-sm">
-              <ShieldCheck className="h-4 w-4 text-white" />
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold text-foreground">Security Studio</span>
-              {tool ? (
-                <span className="text-[10px] text-muted-foreground">{tool.name}</span>
-              ) : (
-                <span className="text-[10px] text-muted-foreground">
-                  Encrypt · Redact · Protect
-                </span>
-              )}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            {/* 🔥 YOUR LOGO */}
+            <Image
+              src="/logo.webp"
+              alt="Docuory"
+              width={32}
+              height={32}
+              priority
+              className="h-8 w-8 shrink-0 rounded-lg object-contain"
+            />
+
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate text-sm font-semibold text-foreground">
+                Security Studio
+              </span>
+              <span className="truncate text-[10px] text-muted-foreground">
+                {tool ? tool.name : "Encrypt · Redact · Protect"}
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* ── RIGHT: status + actions (never shrinks) ── */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {status === "converting" && (
             <Badge
               variant="secondary"
@@ -89,7 +102,9 @@ export function SecurityHeader() {
                     </Button>
                   }
                 />
-                <TooltipContent side="bottom">Download {result.filename}</TooltipContent>
+                <TooltipContent side="bottom">
+                  Download {result.filename}
+                </TooltipContent>
               </Tooltip>
 
               <Separator orientation="vertical" className="h-6" />
