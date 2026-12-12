@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { GoogleAnalytics } from "@next/third-parties/google"; // 👈 GA4 ke liye
 import Script from "next/script"; // 👈 GTM ke liye
 import "./globals.css";
 import { PWARegister } from "@/components/pwa-register";
@@ -72,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ></iframe>
         </noscript>
 
-        {/* 🔥 2. GTM Script (Aapka Diya Hua Code) */}
+        {/* 🔥 2. GTM Main Script (Aapka Diya Hua) */}
         <Script
           id="gtm-script"
           strategy="afterInteractive"
@@ -87,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
 
-        {/* 🔥 3. GTM Inline Script (Aapka Diya Hua Code) */}
+        {/* 🔥 3. GTM Inline Script (Aapka Diya Hua) */}
         <Script id="gtm-inline" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -100,10 +99,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TooltipProvider>{children}</TooltipProvider>
         
       </body>
-      
-      {/* 🔥 4. GA4 Direct Tracking */}
-      <GoogleAnalytics gaId="G-PDX887SXKM" />
-      
     </html>
   );
 }

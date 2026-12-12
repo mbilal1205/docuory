@@ -5,12 +5,12 @@ import { sql } from "@/lib/db";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://docuory.com";
 
-  // 1. Static Pages (No fake dates)
+  // 1. Main Static Pages
   const staticPages = [
     "",
     "/tools",
-    "/convert-studio",
-    "/security-studio",
+    "/studios",          // 🆕 Added Studio Hub
+    "/extract-studio",   // 🆕 (Backup in case it's still at root)
     "/about",
     "/contact",
     "/privacy",
@@ -22,14 +22,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  // 2. Active Tools (No fake dates)
+  // 2. Professional Studios (Nested Pages)
+  // 🆕 Added all the new studio paths
+  const studioPages = [
+    "/convert-studio",
+    "/security-studio",
+    "/extract-studio",
+    "/studio",         // Docuory Editor
+    "/tools/bank-statement-to-excel", // 🆕 The SEO landing page for Extract Studio
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.9, // High priority for core products
+  }));
+
+  // 3. Active Tools (From config)
   const activeTools = TOOLS.filter((tool) => tool.status === "active").map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  // 3. Published Blogs (Real dates from DB)
+  // 4. Published Blogs (Real dates from DB)
   let blogPosts: MetadataRoute.Sitemap = [];
   try {
     const posts = await sql`
@@ -45,5 +59,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Sitemap DB error:", error);
   }
 
-  return [...staticPages, ...activeTools, ...blogPosts];
+  return [...staticPages, ...studioPages, ...activeTools, ...blogPosts];
 }
