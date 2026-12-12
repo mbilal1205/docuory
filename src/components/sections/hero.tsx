@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { TOOL_COUNTS } from "@/lib/tool-counts";
 import { 
   Search, UploadCloud, ArrowRight, Sparkles, CheckCircle2, 
   Shield, Zap, X, FileText 
@@ -90,7 +91,7 @@ export function Hero() {
             <Reveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-4 py-1.5 text-xs sm:text-sm font-medium text-gray-600 shadow-sm backdrop-blur-md mb-6">
                 <Sparkles className="h-4 w-4 text-primary" />
-                <span>66+ Tools. 100% Free. No Signup.</span>
+                <span>{TOOL_COUNTS.total}+ Tools. 100% Free. No Signup.</span>
               </div>
             </Reveal>
 
@@ -116,7 +117,7 @@ export function Hero() {
                   <Search className="h-5 w-5 text-gray-400 shrink-0" />
                   <input
                     type="text"
-                    placeholder="Search 66+ tools (e.g., 'Compress', 'Word to PDF')..."
+                    placeholder={`Search ${TOOL_COUNTS.total}+ tools (e.g., 'Compress', 'Word to PDF')...`}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full bg-transparent px-3 text-sm md:text-base text-gray-900 outline-none placeholder:text-gray-400"

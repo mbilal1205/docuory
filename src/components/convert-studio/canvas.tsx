@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
+import Link from "next/link"; // ✅ P0-6: for /verify link
 
 export function ConvertCanvas() {
   const {
@@ -32,8 +33,39 @@ export function ConvertCanvas() {
   }, [setFile]);
 
   /* ═══════════════════════════════════════════════════
-     ✅ SUCCESS PAGE — full layout takeover
+     ✅ P0-6 FIX: SOON tool — show "Coming soon" BEFORE upload zone
      ═══════════════════════════════════════════════════ */
+  if (!file && tool?.status === "soon") {
+    return (
+      <main className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-gradient-to-br from-background via-muted/20 to-background p-4 sm:p-6">
+        <Card className="w-full max-w-md border-dashed">
+          <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <Sparkles className="h-7 w-7" />
+            </div>
+            <h3 className="text-base font-bold text-foreground">
+              {tool.name} — Coming soon
+            </h3>
+            <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+              This tool is not available yet. We never ask for a file we cannot
+              process. Choose a different tool from the sidebar.
+            </p>
+            <Button
+              onClick={reset}
+              variant="outline"
+              size="sm"
+              className="mt-2 gap-2"
+            >
+              <ArrowRight className="h-4 w-4" />
+              Back to tool picker
+            </Button>
+          </CardContent>
+        </Card>
+      </main>
+    );
+  }
+
+  /* SUCCESS PAGE */
   if (status === "done" && result && tool && file) {
     return (
       <ConvertSuccessPage
@@ -47,9 +79,7 @@ export function ConvertCanvas() {
     );
   }
 
-  /* ═══════════════════════════════════════════════════
-     EMPTY STATE — no file
-     ═══════════════════════════════════════════════════ */
+  /* EMPTY STATE — no file (tool is ready or beta only) */
   if (!file) {
     return (
       <main className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-gradient-to-br from-background via-muted/20 to-background p-4 sm:p-6">
@@ -102,10 +132,14 @@ export function ConvertCanvas() {
             ))}
           </div>
 
-          <div className="mt-6 flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-[11px] font-medium text-success">
+          {/* ✅ Trust line — links to /verify (Phase 2 will make page live) */}
+          <Link
+            href="/verify"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-[11px] font-medium text-success transition-colors hover:bg-success/20"
+          >
             <ShieldCheck className="h-3 w-3" />
-            100% in your browser — files never leave your device
-          </div>
+            Processed locally in your browser — verify it yourself →
+          </Link>
 
           {error && (
             <Alert variant="destructive" className="mt-6 max-w-md text-left">
@@ -118,9 +152,7 @@ export function ConvertCanvas() {
     );
   }
 
-  /* ═══════════════════════════════════════════════════
-     FILE PRESENT — tool picker / settings / converting
-     ═══════════════════════════════════════════════════ */
+  /* FILE PRESENT — tool picker / settings / converting */
   return (
     <main className="flex min-h-0 flex-1 overflow-y-auto bg-muted/20">
       <div className="mx-auto w-full max-w-4xl space-y-5 p-4 pb-44 sm:p-6 sm:pb-36 lg:pb-10">
@@ -151,7 +183,6 @@ export function ConvertCanvas() {
           </Card>
         ) : (
           <>
-            {/* Tool header */}
             <Card className="overflow-hidden">
               <CardContent className="flex items-start gap-3 p-4 sm:p-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary">
@@ -171,7 +202,6 @@ export function ConvertCanvas() {
               </CardContent>
             </Card>
 
-            {/* Settings */}
             {tool.status !== "soon" && tool.settings.length > 0 && (
               <div>
                 <div className="mb-2.5 flex items-center gap-2">
@@ -184,7 +214,6 @@ export function ConvertCanvas() {
               </div>
             )}
 
-            {/* Progress */}
             {status === "converting" && (
               <Card className="overflow-hidden border-primary/30 bg-gradient-to-r from-primary/5 to-transparent">
                 <CardContent className="space-y-3 p-4">
@@ -211,7 +240,6 @@ export function ConvertCanvas() {
               </Card>
             )}
 
-            {/* Error */}
             {error && status === "error" && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
@@ -219,7 +247,6 @@ export function ConvertCanvas() {
               </Alert>
             )}
 
-            {/* CTA — sticky on mobile, static on desktop */}
             {tool.status !== "soon" && (
               <div
                 className={cn(
@@ -232,7 +259,7 @@ export function ConvertCanvas() {
                   onClick={runConvert}
                   disabled={status === "converting"}
                   size="lg"
-                  className="w-full gap-2 shadow-md hover:shadow-lg md:mb-5 relative md:bottom-0   bottom-15"
+                  className="w-full gap-2 shadow-md hover:shadow-lg md:mb-5 relative md:bottom-0 bottom-15"
                 >
                   {status === "converting" ? (
                     <>
@@ -249,7 +276,6 @@ export function ConvertCanvas() {
               </div>
             )}
 
-            {/* Soon */}
             {tool.status === "soon" && (
               <Card className="border-dashed">
                 <CardContent className="flex flex-col items-center gap-2 py-10 text-center">
@@ -271,9 +297,7 @@ export function ConvertCanvas() {
   );
 }
 
-/* ═══════════════════════════════════════════════════
-   SUCCESS PAGE — full layout
-   ═══════════════════════════════════════════════════ */
+/* SUCCESS PAGE */
 function ConvertSuccessPage({
   result,
   originalSize,
@@ -298,7 +322,6 @@ function ConvertSuccessPage({
   return (
     <main className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-gradient-to-br from-success/5 via-background to-background p-4 py-10 sm:p-6 sm:py-12">
       <div className="w-full max-w-md space-y-6">
-        {/* Celebration icon */}
         <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
           <div className="absolute inset-0 animate-ping rounded-full bg-success/20" />
           <div className="absolute inset-0 rounded-full bg-success/10" />
@@ -307,7 +330,6 @@ function ConvertSuccessPage({
           </div>
         </div>
 
-        {/* Title */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
             Your file is ready!
@@ -317,7 +339,6 @@ function ConvertSuccessPage({
           </p>
         </div>
 
-        {/* File card */}
         <Card className="overflow-hidden border-success/20 shadow-md">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
@@ -342,7 +363,6 @@ function ConvertSuccessPage({
 
             <Separator className="my-4" />
 
-            {/* Size comparison */}
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -365,7 +385,6 @@ function ConvertSuccessPage({
               </div>
             </div>
 
-            {/* Size delta pill */}
             {(isSmaller || isLarger) && (
               <div className="mt-3 flex justify-center">
                 <span
@@ -383,7 +402,6 @@ function ConvertSuccessPage({
           </CardContent>
         </Card>
 
-        {/* Actions */}
         <div className="space-y-2">
           <Button
             onClick={onDownload}
@@ -404,7 +422,6 @@ function ConvertSuccessPage({
           </Button>
         </div>
 
-        {/* Privacy note */}
         <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
           <ShieldCheck className="h-3 w-3" />
           Files never left your device
@@ -414,7 +431,7 @@ function ConvertSuccessPage({
   );
 }
 
-/* ───────── File card ───────── */
+/* File card */
 function FileCard({ onRemove }: { onRemove: () => void }) {
   const { file, kind } = useConvert();
   if (!file) return null;
@@ -441,12 +458,10 @@ function FileCard({ onRemove }: { onRemove: () => void }) {
   return (
     <Card>
       <CardContent className="flex items-center gap-3 p-3 sm:p-4">
-        <div
-          className={cn(
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
-            tone
-          )}
-        >
+        <div className={cn(
+          "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
+          tone
+        )}>
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -456,10 +471,7 @@ function FileCard({ onRemove }: { onRemove: () => void }) {
           <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <span>{formatBytes(file.size)}</span>
             <span className="text-muted-foreground/40">·</span>
-            <Badge
-              variant="secondary"
-              className="h-4 px-1.5 text-[9px] font-bold uppercase"
-            >
+            <Badge variant="secondary" className="h-4 px-1.5 text-[9px] font-bold uppercase">
               {kind}
             </Badge>
           </div>
@@ -478,33 +490,24 @@ function FileCard({ onRemove }: { onRemove: () => void }) {
   );
 }
 
-/* ───────── Status badge ───────── */
+/* Status badge */
 function StatusBadge({ status }: { status: "ready" | "beta" | "soon" }) {
   if (status === "ready") {
     return (
-      <Badge
-        variant="outline"
-        className="h-5 shrink-0 gap-1 border-success/30 bg-success/10 px-1.5 text-[9px] font-bold uppercase text-success"
-      >
+      <Badge variant="outline" className="h-5 shrink-0 gap-1 border-success/30 bg-success/10 px-1.5 text-[9px] font-bold uppercase text-success">
         <span className="h-1 w-1 rounded-full bg-success" /> Ready
       </Badge>
     );
   }
   if (status === "beta") {
     return (
-      <Badge
-        variant="outline"
-        className="h-5 shrink-0 gap-1 border-warning/30 bg-warning/10 px-1.5 text-[9px] font-bold uppercase text-warning"
-      >
+      <Badge variant="outline" className="h-5 shrink-0 gap-1 border-warning/30 bg-warning/10 px-1.5 text-[9px] font-bold uppercase text-warning">
         <span className="h-1 w-1 rounded-full bg-warning" /> Beta
       </Badge>
     );
   }
   return (
-    <Badge
-      variant="secondary"
-      className="h-5 shrink-0 px-1.5 text-[9px] font-bold uppercase"
-    >
+    <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[9px] font-bold uppercase">
       Soon
     </Badge>
   );

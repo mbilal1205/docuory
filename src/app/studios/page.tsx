@@ -6,7 +6,7 @@ import { StudiosDirectory } from "@/components/studios-hub/directory";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://docuory.com";
 
 export const metadata: Metadata = {
-  title: "Professional Studio Hub — Docuory",
+  title: "Professional Studio Hub",
   description: "Access all Docuory professional workspaces in one place. Convert, Redact, Extract Data, and Edit PDFs completely in your browser.",
   alternates: { canonical: `${SITE}/studios` },
 };

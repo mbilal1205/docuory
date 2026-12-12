@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Share2, Check, Loader2 } from "lucide-react";
-
+import { TOOL_COUNTS } from "@/lib/tool-counts";
 interface ShareButtonProps {
   className?: string;
   label?: string;
@@ -14,7 +14,7 @@ export function ShareButton({ className = "", label = "Share Docuory" }: ShareBu
   const handleShare = async () => {
     const shareUrl = "https://docuory.com/tools";
     const shareData = {
-      title: "Docuory — 66+ Free PDF & Document Tools",
+      title: `Docuory — ${TOOL_COUNTS.total}+ Free PDF & Document Tools`,
       text: "Free forever PDF tools. No signup, no uploads — 100% private. Check it out!",
       url: shareUrl,
     };

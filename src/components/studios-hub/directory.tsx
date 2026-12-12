@@ -9,20 +9,26 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PrivacyTrustLine } from "@/components/common/privacy-trust-line";
 import { cn } from "@/lib/utils";
+import { TOOL_COUNTS } from "@/lib/tool-counts";
 
+/**
+- ✅ P0-1 FIX: All hrefs point to real routes (/convert-studio, not /studios/convert-studio)
+- ✅ P0-5 FIX: Counts come from TOOL_COUNTS (single source of truth)
+ */
 const STUDIOS = [
   {
     id: "convert",
     title: "Convert Studio",
     slug: "convert-studio",
-    description: "Transform PDFs, images, documents, and data formats instantly. 40+ conversion tools built for power users.",
-    href: "/studios/convert-studio", // ✅ Updated path
+    description: `Transform PDFs, images, documents, and data formats instantly. ${TOOL_COUNTS.convertStudio}+ conversion tools built for power users.`,
+    href: "/convert-studio", // ✅ FIXED
     icon: FileText,
     color: "from-blue-500 to-indigo-600",
     textColor: "text-blue-600 dark:text-blue-400",
     bgColor: "bg-blue-500/10",
-    badge: "40+ Tools",
+    badge: `${TOOL_COUNTS.convertStudio}+ Tools`,
     features: ["PDF ↔ Image", "Data parsing", "Document conversion"],
   },
   {
@@ -30,7 +36,7 @@ const STUDIOS = [
     title: "Extract Studio",
     slug: "extract-studio",
     description: "Turn bank statement PDFs into clean, formatted Excel spreadsheets with automated layout detection and balance validation.",
-    href: "/studios/extract-studio", // ✅ Updated path
+    href: "/extract-studio", // ✅ FIXED
     icon: FileSpreadsheet,
     color: "from-emerald-500 to-teal-600",
     textColor: "text-emerald-600 dark:text-emerald-400",
@@ -43,20 +49,20 @@ const STUDIOS = [
     title: "Security Studio",
     slug: "security-studio",
     description: "Enterprise-grade document protection. Encrypt with AES-256, redact sensitive data permanently, and audit metadata.",
-    href: "/studios/security-studio", // ✅ Updated path
+    href: "/security-studio", // ✅ FIXED
     icon: ShieldCheck,
     color: "from-red-500 to-rose-600",
     textColor: "text-red-600 dark:text-red-400",
     bgColor: "bg-red-500/10",
-    badge: "19 Tools",
+    badge: `${TOOL_COUNTS.securityStudio} Tools`,
     features: ["AES-256 Encryption", "True Redaction", "PII Scanner"],
   },
   {
     id: "editor",
     title: "Docuory Editor",
-    slug: "studio", // (if moved to /studios/studio)
+    slug: "studio",
     description: "A complete browser-based PDF workspace. Edit text, add annotations, organize pages, and finalize your documents.",
-    href: "/studios/studio", // ✅ Updated path
+    href: "/studio", // ✅ FIXED
     icon: PenTool,
     color: "from-violet-500 to-purple-600",
     textColor: "text-violet-600 dark:text-violet-400",
@@ -70,7 +76,6 @@ export function StudiosDirectory() {
   const [search, setSearch] = useState("");
   const [recentStudio, setRecentStudio] = useState<string | null>(null);
 
-  // Load recent studio from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("docuory_recent_studio");
     if (saved) setRecentStudio(saved);
@@ -89,7 +94,7 @@ export function StudiosDirectory() {
 
   return (
     <div className="container-page max-w-6xl">
-      {/* ─── HERO & SEARCH ─── */}
+      {/* HERO & SEARCH */}
       <div className="mx-auto max-w-2xl text-center mb-12">
         <Badge variant="outline" className="mb-4 border-primary/30 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
           <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Work Smarter
@@ -101,7 +106,6 @@ export function StudiosDirectory() {
           Four powerful, privacy-first studios. Pick the one you need and get straight to work — no signups, no uploads, no limits.
         </p>
 
-        {/* Search Bar */}
         <div className="mt-8 relative max-w-md mx-auto">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -114,8 +118,8 @@ export function StudiosDirectory() {
         </div>
       </div>
 
-      {/* ─── TRUST STATS ─── */}
-      <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 mb-12 py-4 border-y border-border/50">
+      {/* TRUST STRIP */}
+      <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12 mb-6 py-4 border-y border-border/50">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Shield className="h-4 w-4 text-emerald-500" /> 100% Browser-Based
         </div>
@@ -123,11 +127,19 @@ export function StudiosDirectory() {
           <Zap className="h-4 w-4 text-amber-500" /> No Signups Required
         </div>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CheckCircle2 className="h-4 w-4 text-blue-500" /> 60+ Tools Total
+          <CheckCircle2 className="h-4 w-4 text-blue-500" /> {TOOL_COUNTS.total} Tools Total
         </div>
       </div>
 
-      {/* ─── RECENT STUDIO ─── */}
+      {/* TOP SHIMMER PRIVACY PILL */}
+      <div className="mb-10 flex items-center justify-center px-3 sm:px-4">
+        <div className="relative max-w-full overflow-hidden rounded-full border border-border/50 bg-muted/40 px-3.5 py-1 text-[11px] sm:px-4 sm:text-xs">
+          <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-transform duration-1000 ease-out hover:translate-x-full" />
+          <PrivacyTrustLine variant="text" className="mt-0" />
+        </div>
+      </div>
+
+      {/* RECENT STUDIO */}
       {recentStudio && !search && (
         <div className="mb-8">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
@@ -150,7 +162,7 @@ export function StudiosDirectory() {
         </div>
       )}
 
-      {/* ─── STUDIO GRID ─── */}
+      {/* STUDIO GRID */}
       <div className="grid gap-6 sm:grid-cols-2">
         {filteredStudios.map((studio) => {
           const Icon = studio.icon;
@@ -161,14 +173,12 @@ export function StudiosDirectory() {
               onClick={() => handleStudioClick(studio.slug)}
               className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/30"
             >
-              {/* Background glow effect */}
               <div className={cn(
                 "absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-[0.03] blur-3xl transition-opacity group-hover:opacity-[0.08] bg-gradient-to-br",
                 studio.color
               )} />
 
               <div>
-                {/* Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div className={cn(
                     "flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110",
@@ -181,7 +191,6 @@ export function StudiosDirectory() {
                   </Badge>
                 </div>
 
-                {/* Content */}
                 <h2 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                   {studio.title}
                 </h2>
@@ -189,7 +198,6 @@ export function StudiosDirectory() {
                   {studio.description}
                 </p>
 
-                {/* Features */}
                 <div className="mt-6 flex flex-wrap gap-2">
                   {studio.features.map((f) => (
                     <span key={f} className="inline-flex items-center rounded-md bg-muted/50 px-2 py-1 text-[11px] font-medium text-muted-foreground">
@@ -199,7 +207,6 @@ export function StudiosDirectory() {
                 </div>
               </div>
 
-              {/* Button */}
               <div className="mt-8 flex items-center justify-between border-t border-border pt-4">
                 <span className="text-sm font-semibold text-foreground">Launch Studio</span>
                 <div className={cn(
@@ -214,13 +221,12 @@ export function StudiosDirectory() {
         })}
       </div>
 
-      {/* ─── NO RESULTS ─── */}
       {filteredStudios.length === 0 && (
         <div className="text-center py-20">
           <LayoutGrid className="mx-auto h-12 w-12 text-muted-foreground/30 mb-4" />
           <h3 className="text-lg font-semibold text-foreground">No studios found</h3>
           <p className="text-sm text-muted-foreground mt-1">
-            We couldn't find any studio matching "{search}".
+            We couldn&apos;t find any studio matching &quot;{search}&quot;.
           </p>
           <Button variant="outline" onClick={() => setSearch("")} className="mt-4">
             Clear search
@@ -228,14 +234,13 @@ export function StudiosDirectory() {
         </div>
       )}
 
-      {/* ─── BOTTOM BANNER ─── */}
       <div className="mt-16 rounded-3xl bg-gradient-to-r from-primary/10 via-background to-primary/5 border border-border p-8 sm:p-12 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-card border border-border shadow-sm mb-4">
           <LayoutGrid className="h-6 w-6 text-primary" />
         </div>
         <h3 className="text-xl font-bold text-foreground">Looking for a specific tool?</h3>
         <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
-          We also have over 60 standalone tools available. If you just need one quick conversion, check out the main tools directory.
+          We also have {TOOL_COUNTS.total} standalone tools available. If you just need one quick conversion, check out the main tools directory.
         </p>
         <Button asChild variant="outline" className="mt-6 bg-background">
           <Link href="/tools">Browse all tools</Link>

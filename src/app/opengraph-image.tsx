@@ -29,7 +29,7 @@ export default async function Image() {
         <p style={{ fontSize: "32px", color: "#334155", marginTop: "20px" }}>Fast, Private PDF Tools & Document Workspace</p>
         <div style={{ display: "flex", gap: "20px", marginTop: "40px" }}>
           <span style={{ background: "#10B981", color: "white", padding: "10px 20px", borderRadius: "99px", fontSize: "24px" }}>100% Secure</span>
-          <span style={{ background: "#3B82F6", color: "white", padding: "10px 20px", borderRadius: "99px", fontSize: "24px" }}>66+ Tools</span>
+          <span style={{ background: "#3B82F6", color: "white", padding: "10px 20px", borderRadius: "99px", fontSize: "24px" }}>67 Tools</span>
         </div>
       </div>
     ),

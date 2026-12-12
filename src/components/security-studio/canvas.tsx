@@ -93,7 +93,9 @@ export function SecurityCanvas() {
   /* ─── NO FILE ─── */
   if (files.length === 0) {
     return (
+      <>
       <main className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto bg-gradient-to-br from-background via-muted/20 to-background p-4 sm:p-6">
+        
         <div
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
@@ -105,6 +107,7 @@ export function SecurityCanvas() {
               : "border-border hover:border-primary/50 hover:shadow-md"
           )}
         >
+          
           <input
             type="file"
             accept=".pdf"
@@ -116,6 +119,7 @@ export function SecurityCanvas() {
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
             aria-label="Upload PDF"
           />
+          
           <div className={cn(
             "mb-5 flex h-20 w-20 items-center justify-center rounded-2xl transition-all",
             dragging ? "scale-110 bg-primary/15 text-primary" : "bg-gradient-to-br from-red-500/15 to-orange-500/10 text-red-500"
@@ -136,8 +140,12 @@ export function SecurityCanvas() {
           <div className="mt-6 flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-[11px] font-medium text-success">
             <ShieldCheck className="h-3 w-3" /> 100% in your browser
           </div>
+        
         </div>
+
+
       </main>
+      </>
     );
   }
 

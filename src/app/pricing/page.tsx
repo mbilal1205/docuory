@@ -10,7 +10,6 @@ import {
   Infinity as InfinityIcon,
   Zap,
   Lock,
-  ExternalLink,
   BadgeCheck,
   Eye,
   Server,
@@ -24,21 +23,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { TOOL_COUNTS } from "@/lib/tool-counts";
 
-/* ═══════════════════ CONFIG — REPLACE THESE ═══════════════════ */
-const GOOGLE_REVIEW_URL = "https://g.page/r/REPLACE_WITH_YOUR_PLACE_ID/review";
-const DONATION_URL = "https://buymeacoffee.com/mbilal1205"; // Stripe, PayPal, Ko-fi — jo bhi ho
+/* ═══════════════════ CONFIG ═══════════════════ */
+const DONATION_URL = "https://buymeacoffee.com/mbilal1205";
 /* ════════════════════════════════════════════════════════════════ */
 
 export const metadata = {
-  title: "Pricing — Free Forever, No Catch | Docuory",
-  description:
-    "Docuory is 100% free — forever. All 66+ tools, unlimited use, no signup, no watermarks. Our honest story: supported by ads and optional donations.",
+  title: { absolute: "Pricing — Free Forever, No Catch | Docuory" },
+  description: `Docuory is 100% free — forever. All ${TOOL_COUNTS.total} tools, unlimited use, no signup, no watermarks. Our honest story: supported by ads and optional donations.`,
   alternates: { canonical: "https://docuory.com/pricing" },
   openGraph: {
     title: "Pricing — Free Forever, No Catch | Docuory",
-    description:
-      "All 66+ tools free forever. No signup, no uploads, no watermarks. Here's our honest model.",
+    description: `All ${TOOL_COUNTS.total} tools free forever. No signup, no uploads, no watermarks. Here's our honest model.`,
     url: "https://docuory.com/pricing",
     siteName: "Docuory",
     type: "website",
@@ -46,7 +43,7 @@ export const metadata = {
 };
 
 const FREE_FEATURES = [
-  "All 66+ PDF, image & data tools — no daily limits",
+  `All ${TOOL_COUNTS.total} PDF, image & data tools — no daily limits`,
   "Unlimited conversions, forever",
   "Files stay 100% in your browser — never uploaded to any server",
   "No signup, no email, no tracking cookies",
@@ -62,7 +59,7 @@ const HONEST_POINTS = [
     iconBg: "bg-blue-100",
     iconColor: "text-brand-blue",
     title: "We're new — and honest about it",
-    desc: "Docuory launched recently. We don't have thousands of reviews yet, and we won't fake them. If you like what we built, one review goes a long way.",
+    desc: "Docuory launched recently. We don't have thousands of reviews yet, and we won't fake them. If you like what we built, sharing it with one person goes a long way.",
   },
   {
     icon: Server,
@@ -111,7 +108,7 @@ const FAQS = [
   },
   {
     q: "How can I say thanks?",
-    a: "Three optional things: (1) Leave a Google review. (2) Share Docuory with one friend. (3) Send a small donation. Any one of these helps us stay free for the next person.",
+    a: "Two optional things: (1) Share Docuory with one person who deals with PDFs. (2) Send a small donation if you love what we built. Either one helps us stay free for the next person.",
   },
 ];
 
@@ -244,7 +241,6 @@ export default function PricingPage() {
               </div>
             </div>
 
-            {/* Trust row */}
             <div className="mt-10 grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl border border-border bg-card p-4">
                 <InfinityIcon className="mx-auto h-5 w-5 text-brand-teal" />
@@ -318,7 +314,6 @@ export default function PricingPage() {
               })}
             </div>
 
-            {/* AdSense detail box */}
             <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -356,7 +351,7 @@ export default function PricingPage() {
                 Zero pressure
               </div>
               <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-                Three ways to help
+                Two ways to help
               </h2>
               <p className="mt-3 text-muted-foreground">
                 All completely optional. Any one of these keeps Docuory free for
@@ -364,8 +359,8 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
-              {/* CARD 1 — SHARE (working button) */}
+            <div className="mx-auto mt-12 grid max-w-3xl gap-6 md:grid-cols-2">
+              {/* CARD 1 — SHARE */}
               <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-brand-blue">
                   <Star className="h-6 w-6" />
@@ -382,30 +377,7 @@ export default function PricingPage() {
                 </div>
               </div>
 
-              {/* CARD 2 — REVIEW (Google) */}
-              <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
-                  <BadgeCheck className="h-6 w-6" />
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-foreground">
-                  Leave a review
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  A single Google review goes further than you&apos;d imagine.
-                  It helps others find Docuory.
-                </p>
-                <a
-                  href={GOOGLE_REVIEW_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-accent hover:text-accent-foreground"
-                >
-                  Write a Review
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </div>
-
-              {/* CARD 3 — DONATE */}
+              {/* CARD 2 — DONATE */}
               <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
                   <Heart className="h-6 w-6" />

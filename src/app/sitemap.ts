@@ -9,41 +9,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     "",
     "/tools",
-    "/studios",          // 🆕 Added Studio Hub
-    "/extract-studio",   // 🆕 (Backup in case it's still at root)
+    "/studios",
     "/about",
     "/contact",
     "/privacy",
     "/terms",
+    "/security",   // ✅ Trust Center
+    "/status",     // ✅ System Status
     "/blog",
+    "/verify",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : 0.8,
   }));
 
-  // 2. Professional Studios (Nested Pages)
-  // 🆕 Added all the new studio paths
+  // 2. Studio Routes
   const studioPages = [
     "/convert-studio",
     "/security-studio",
     "/extract-studio",
-    "/studio",         // Docuory Editor
-    "/tools/bank-statement-to-excel", // 🆕 The SEO landing page for Extract Studio
+    "/studio",
+    "/tools/bank-statement-to-excel",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: "monthly" as const,
-    priority: 0.9, // High priority for core products
+    priority: 0.9,
   }));
 
-  // 3. Active Tools (From config)
+  // 3. Active Tools (from config)
   const activeTools = TOOLS.filter((tool) => tool.status === "active").map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  // 4. Published Blogs (Real dates from DB)
+  // 4. Blog Posts
   let blogPosts: MetadataRoute.Sitemap = [];
   try {
     const posts = await sql`

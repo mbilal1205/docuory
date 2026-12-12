@@ -3,6 +3,7 @@
 import { UploadCloud, Zap, ShieldCheck, Download, Wand2, Search } from "lucide-react";
 import { Reveal } from "@/components/common/reveal";
 import { cn } from "@/lib/utils";
+import { TOOL_COUNTS } from "@/lib/tool-counts";
 
 export function HowItWorks() {
   return (
@@ -43,7 +44,7 @@ export function HowItWorks() {
                   <h3 className="text-lg md:text-xl font-bold text-gray-900">Upload or Search</h3>
                 </div>
                 <p className="text-sm md:text-base text-gray-600 md:max-w-sm">
-                  Drag & drop any PDF, Image, or Word file. Or search from our 66+ tools directly.
+                 Drag & drop any PDF, Image, or Word file. Or search from our {TOOL_COUNTS.total}+ tools directly.
                 </p>
               </div>
 

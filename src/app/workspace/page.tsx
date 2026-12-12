@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { WorkspaceClient } from "./workspace-client";
 
 export const metadata: Metadata = {
-  title: "Workspace — Docuory",
+  title: "Workspace",
   description: "Manage, merge, and process your PDFs entirely in your browser.",
 };
 

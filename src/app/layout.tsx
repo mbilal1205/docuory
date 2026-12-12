@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Script from "next/script"; // 👈 GTM ke liye
+import Script from "next/script";
 import "./globals.css";
 import { PWARegister } from "@/components/pwa-register";
 
@@ -60,18 +60,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="min-h-screen font-sans antialiased">
-        
-        {/* 🔥 1. GTM (Noscript) - Fallback */}
+        {/*
+          ⚠️ GTM / Analytics disclosure:
+          Google Tag Manager (GTM-NHZPSDKB) is loaded below and covered in our
+          Privacy Policy (Section 6 — Third-Party Services).
+
+          P1 TASK (Phase 2 — after launch): Wrap GTM behind an explicit cookie
+          consent banner so it only loads after user opt-in (GDPR/CCPA best practice).
+          Until then, GTM loads on page view and Privacy Policy discloses it.
+        */}
+
+        {/* GTM NoScript fallback */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-NHZPSDKB"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
-          ></iframe>
+          />
         </noscript>
 
-        {/* 🔥 2. GTM Main Script (Aapka Diya Hua) */}
+        {/* GTM Main Script */}
         <Script
           id="gtm-script"
           strategy="afterInteractive"
@@ -86,7 +95,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
 
-        {/* 🔥 3. GTM Inline Script (Aapka Diya Hua) */}
         <Script id="gtm-inline" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -97,7 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <PWARegister />
         <TooltipProvider>{children}</TooltipProvider>
-        
       </body>
     </html>
   );
