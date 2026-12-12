@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Tool, TOOLS } from "@/lib/tools-config"; // 🔥 TOOLS import kiya
 import { AdSlot } from "@/components/ads/ad-slot";
+import { PrivacyTrustLine } from "@/components/common/privacy-trust-line";
 import {
   Accordion,
   AccordionContent,
@@ -70,6 +71,13 @@ export function ToolLayout({
         {/* WORKSPACE */}
         <section className="relative z-10 -mt-6">
           <div className="container-page">
+            <div className="mb-4 flex items-center justify-center px-3 sm:px-4">
+              <div className="relative max-w-full overflow-hidden rounded-full border border-gray-200/80 bg-white/95 px-3.5 py-1 text-[11px] shadow-xs backdrop-blur-xs sm:px-4 sm:text-xs">
+                <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/10 to-transparent transition-transform duration-1000 ease-out hover:translate-x-full" />
+                <PrivacyTrustLine variant="text" className="mt-0" />
+              </div>
+            </div>
+
             <div className="mx-auto max-w-4xl rounded-3xl border border-gray-200 bg-white p-6 shadow-xl shadow-gray-200/50 sm:p-10">
               {children}
             </div>

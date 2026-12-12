@@ -20,19 +20,19 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     network: "youtube",
     name: "YouTube",
-    href: "https://youtube.com/@docuory",
+    href: "https://www.youtube.com/@Docuory",
     ariaLabel: "Docuory on YouTube",
   },
   {
     network: "instagram",
     name: "Instagram",
-    href: "https://instagram.com/docuory",
+    href: "https://www.instagram.com/docuory/",
     ariaLabel: "Docuory on Instagram",
   },
   {
     network: "facebook",
     name: "Facebook",
-    href: "https://facebook.com/docuory",
+    href: "https://www.facebook.com/docuory/",
     ariaLabel: "Docuory on Facebook",
   },
   {

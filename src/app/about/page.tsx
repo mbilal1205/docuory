@@ -77,41 +77,45 @@ export default function AboutPage() {
           <div className="container-page max-w-4xl mx-auto">
             <Reveal>
               <div className="rounded-2xl border border-border bg-background p-8 md:p-10">
-                <div className="flex flex-col md:flex-row items-center gap-8">
-                  <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-brand-teal/20 text-primary">
-                    <UserCircle2 className="h-16 w-16" strokeWidth={1.5} />
-                  </div>
-                  <div className="flex-1 text-center md:text-left">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
-                      Founder & Lead Engineer
-                    </p>
-                    <h2 className="text-2xl font-bold text-foreground">
-                      Muhammad Bilal
-                    </h2>
-                    <p className="mt-3 text-muted-foreground leading-relaxed">
-                      Docuory is built and maintained by Muhammad Bilal and the
-                      engineering team at CodEarn Tech. Every tool is written
-                      with a single question in mind:{" "}
-                      <em>&quot;Would I trust this with my own bank statement?&quot;</em>{" "}
-                      If the answer is no, it doesn&apos;t ship.
-                    </p>
-                    <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-4 text-sm text-muted-foreground">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-brand-teal" />
-                        Pakistan · Serving clients worldwide
-                      </span>
-                      <Link
-                        href="https://codearntech.com"
-                        target="_blank"
-                        className="inline-flex items-center gap-1 text-primary hover:underline"
-                      >
-                        CodEarn Tech
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+  <div className="flex flex-col md:flex-row items-center gap-8">
+    <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-primary/20 to-brand-teal/20 ring-2 ring-border shadow-sm">
+      <img
+        src="/founder.webp"
+        alt="Muhammad Bilal — Founder & Lead Engineer"
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
+    <div className="flex-1 text-center md:text-left">
+      <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">
+        Founder & Lead Engineer
+      </p>
+      <h2 className="text-2xl font-bold text-foreground">
+        Muhammad Bilal
+      </h2>
+      <p className="mt-3 text-muted-foreground leading-relaxed">
+        Docuory is built and maintained by Muhammad Bilal and the
+        engineering team at CodEarn Tech. Every tool is written
+        with a single question in mind:{" "}
+        <em>&quot;Would I trust this with my own bank statement?&quot;</em>{" "}
+        If the answer is no, it doesn&apos;t ship.
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-4 text-sm text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="h-4 w-4 text-brand-teal" />
+          Pakistan · Serving clients worldwide
+        </span>
+        <Link
+          href="https://codearntech.com"
+          target="_blank"
+          className="inline-flex items-center gap-1 text-primary hover:underline"
+        >
+          CodEarn Tech
+          <ArrowRight className="h-3 w-3" />
+        </Link>
+      </div>
+    </div>
+  </div>
+</div>
             </Reveal>
           </div>
         </section>

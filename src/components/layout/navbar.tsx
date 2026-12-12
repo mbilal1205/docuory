@@ -8,29 +8,72 @@ import {
   ArrowRight,
   Wrench,
   PenTool,
-  RefreshCw,
+  LayoutGrid,
+  BookOpen,
   MoreHorizontal,
-  ShieldCheck,
   X,
+  ShieldCheck,
+  FileCheck2,
+  HelpCircle,
+  Rss,
+  Tag,
+  Lock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/* ═══════════════════════════════════════════════════════════════
+   NAV LINKS — desktop only
+   ═══════════════════════════════════════════════════════════════ */
 const NAV_LINKS = [
   { label: "All Tools", href: "/tools" },
+  { label: "Pricing", href: "/pricing", badge: "New" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE BOTTOM TABS — 4 primary destinations
+   Icons corrected: Studios → LayoutGrid, Blog → BookOpen
+   ═══════════════════════════════════════════════════════════════ */
 const MOBILE_TABS = [
   { label: "Tools", href: "/tools", icon: Wrench },
   { label: "Editor", href: "/studio", icon: PenTool },
-  { label: "Studios", href: "/studios", icon: RefreshCw },
-  { label: "Blog", href: "/blog", icon: ShieldCheck },
+  { label: "Studios", href: "/studios", icon: LayoutGrid },
+  { label: "Blog", href: "/blog", icon: BookOpen },
 ];
 
-
-
+/* ═══════════════════════════════════════════════════════════════
+   MORE MENU — secondary destinations (mobile sheet)
+   Organized into logical groups
+   ═══════════════════════════════════════════════════════════════ */
+const MORE_MENU = [
+  {
+    group: "Trust & Proof",
+    links: [
+      { label: "Verify Privacy", href: "/verify", icon: FileCheck2, accent: "text-emerald-600" },
+      { label: "Security & Trust", href: "/security", icon: ShieldCheck, accent: "text-violet-600" },
+      { label: "System Status", href: "/status", icon: Lock, accent: "text-blue-600" },
+    ],
+  },
+  {
+    group: "Product",
+    links: [
+      { label: "Security Studio", href: "/security-studio", icon: ShieldCheck, accent: "" },
+      { label: "Extract Studio", href: "/extract-studio", icon: PenTool, accent: "" },
+      { label: "Pricing", href: "/pricing", icon: Tag, accent: "", badge: "New" },
+    ],
+  },
+  {
+    group: "Company & Help",
+    links: [
+      { label: "About", href: "/about", icon: HelpCircle, accent: "" },
+      { label: "Contact", href: "/contact", icon: HelpCircle, accent: "" },
+      { label: "Help Center", href: "/help", icon: HelpCircle, accent: "" },
+      { label: "Changelog", href: "/changelog", icon: Rss, accent: "" },
+    ],
+  },
+];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -53,7 +96,7 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Navbar (Desktop & Mobile Brand Header) */}
+      {/* Top Navbar */}
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
@@ -63,7 +106,7 @@ export function Navbar() {
         )}
       >
         <div className="container-page flex h-16 items-center justify-between">
-          {/* Protected Larger Logo */}
+          {/* Logo */}
           <Link
             href="/"
             draggable={false}
@@ -71,7 +114,7 @@ export function Navbar() {
             onClick={() => setMoreOpen(false)}
             className="group flex select-none items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <div className="relative left-4 flex h-15 w-15 items-center justify-center  p-1.5">
+            <div className="relative left-4 flex h-15 w-15 items-center justify-center p-1.5">
               <Image
                 src="/logo.webp"
                 alt="Docuory logo"
@@ -96,13 +139,18 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium transition-colors",
+                    "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors",
                     isActive
                       ? "bg-secondary text-foreground font-semibold"
                       : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                   )}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {"badge" in item && item.badge && (
+                    <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -116,12 +164,12 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Mobile Quick Action Button */}
+          {/* Mobile Quick Action */}
           <Link
             href="/studio"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 md:hidden"
           >
-            Studio
+            Editor
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -130,7 +178,7 @@ export function Navbar() {
       {/* Mobile More Menu Sheet */}
       {moreOpen && (
         <div className="fixed inset-0 z-40 flex flex-col justify-end bg-slate-950/40 backdrop-blur-xs md:hidden">
-          <div className="rounded-t-2xl border-t border-border bg-background p-5 pb-24 shadow-xl">
+          <div className="max-h-[80vh] overflow-y-auto rounded-t-2xl border-t border-border bg-background p-5 pb-24 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 More from Docuory
@@ -145,47 +193,51 @@ export function Navbar() {
               </button>
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <Link
-                href="/security-studio"
-                onClick={() => setMoreOpen(false)}
-                className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                <span>Security Studio</span>
-                <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              </Link>
-              <Link
-                href="/about"
-                onClick={() => setMoreOpen(false)}
-                className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                <span>About</span>
-                <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMoreOpen(false)}
-                className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                <span>Contact</span>
-                <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              </Link>
-              <Link
-                href="/pricing"
-                onClick={() => setMoreOpen(false)}
-                className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-foreground hover:bg-secondary"
-              >
-                <span>Pricing</span>
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-                  New
-                </span>
-              </Link>
+            <div className="space-y-5">
+              {MORE_MENU.map((section) => (
+                <div key={section.group}>
+                  <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    {section.group}
+                  </p>
+                  <div className="flex flex-col gap-1">
+                    {section.links.map((link) => {
+                      const Icon = link.icon;
+                      return (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setMoreOpen(false)}
+                          className="flex h-11 items-center justify-between rounded-xl px-3 text-sm font-medium text-foreground hover:bg-secondary"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <Icon
+                              className={cn(
+                                "h-4 w-4",
+                                link.accent || "text-muted-foreground"
+                              )}
+                            />
+                            {link.label}
+                          </span>
+                          <span className="flex items-center gap-2">
+                            {"badge" in link && link.badge && (
+                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                                {link.badge}
+                              </span>
+                            )}
+                            <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       )}
 
-      {/* Mobile Native Bottom Tabs */}
+      {/* Mobile Bottom Tabs */}
       <nav
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
